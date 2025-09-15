@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PDF Flashcard Genius</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📚 PDF Flashcard Genius</h1>
+            <p>Transform your PDF documents into interactive flashcards using AI</p>
+        </header>
+
+        <main>
+            <div class="upload-section">
+                <form id="upload-form" enctype="multipart/form-data">
+                    <div class="file-input-wrapper">
+                        <input type="file" id="pdf-upload" name="pdf-file" accept=".pdf" required>
+                        <label for="pdf-upload" class="file-input-label">
+                            <span class="file-icon">📄</span>
+                            <span class="file-text">Choose PDF File</span>
+                        </label>
+                    </div>
+                    <button type="submit" class="generate-btn">
+                        <span class="btn-text">Generate Flashcards</span>
+                        <span class="btn-icon">✨</span>
+                    </button>
+                </form>
+            </div>
+
+            <div id="loading-spinner" class="loading-spinner" style="display: none;">
+                <div class="spinner"></div>
+                <p>Analyzing PDF and generating flashcards...</p>
+            </div>
+
+            <div id="error-message" class="error-message" style="display: none;"></div>
+
+            <div id="flashcard-container" class="flashcard-container"></div>
+        </main>
+
+        <footer>
+            <p>Powered by Google Gemini AI</p>
+        </footer>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
